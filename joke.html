@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joke Pop Up</title>
+    <link rel="stylesheet" href="joke.css">
+</head>
+<body>
+    <div class="joke-popup">
+        <h1>JOKE TIME! 😂</h1>
+        <div id="joke"></div>
+    </div>
+    <script>
+fetch('https://v2.jokeapi.dev/joke/Any')
+  .then(response => response.json())
+  .then(data => {
+    const jokeDiv = document.getElementById('joke');
+    if (data.type === 'single') {
+      jokeDiv.textContent = data.joke;
+    } else {
+      jokeDiv.innerHTML = `<strong>${data.setup}</strong><br>${data.delivery}`;
+    }
+  })
+  .catch(error => {
+    document.getElementById('joke').textContent = 'Failed to fetch joke.';
+  });
+    </script>
+</body>
+</html>

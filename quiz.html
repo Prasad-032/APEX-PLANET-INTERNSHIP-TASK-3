@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+    <div class="quiz-container">
+        <h1>QUIZ TIME! 🗒️</h1>
+        <div id="question-area"></div>
+        <button id="nextBtn">Next</button>
+    </div>
+    <script>
+        const questions = [
+            {
+                question: "What does HTML stand for?",
+                options: [
+                    "Hyper Text Markup Language",
+                    "Home Tool Markup Language",
+                    "Hyperlinks and Text Markup Language"
+                ],
+                answer: "Hyper Text Markup Language"
+            },
+            {
+                question: "Which language is used for styling web pages?",
+                options: [
+                    "HTML",
+                    "JQuery",
+                    "CSS"
+                ],
+                answer: "CSS"
+            },
+            {
+                question: "Which is not a programming language?",
+                options: [
+                    "Python",
+                    "JavaScript",
+                    "HTML"
+                ],
+                answer: "HTML"
+            }
+        ];
+
+        let current = 0;
+        let score = 0;
+        let selectedAnswers = [];
+
+        const questionArea = document.getElementById('question-area');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function showQuestion(index) {
+            const q = questions[index];
+            let html = `<div class="question fade-in">
+                <h2>Q${index + 1}. ${q.question}</h2>
+                <div class="options">`;
+            q.options.forEach((opt, i) => {
+                html += `
+                    <label>
+                        <input type="radio" name="option" value="${opt}">
+                        ${opt}
+                    </label>
+                `;
+            });
+            html += `</div></div>`;
+            questionArea.innerHTML = html;
+            nextBtn.textContent = (index === questions.length - 1) ? "Submit" : "Next";
+        }
+
+        function getSelectedOption() {
+            const selected = document.querySelector('input[name="option"]:checked');
+            return selected ? selected.value : null;
+        }
+
+        nextBtn.onclick = function() {
+            const selected = getSelectedOption();
+            if (!selected) {
+                alert("Please select an option!");
+                return;
+            }
+            selectedAnswers[current] = selected;
+            if (current < questions.length - 1) {
+                current++;
+                showQuestion(current);
+            } else {
+                // Calculate score
+                score = 0;
+                questions.forEach((q, i) => {
+                    if (selectedAnswers[i] === q.answer) score++;
+                });
+                questionArea.innerHTML = `
+                    <div class="result fade-in">
+                        <h2>Your score is ${score} out of ${questions.length} 🎉</h2>
+                        <button id="restartBtn">Restart Quiz</button>
+                    </div>
+                `;
+                nextBtn.style.display = "none";
+                document.getElementById('restartBtn').onclick = () => {
+                    current = 0;
+                    score = 0;
+                    selectedAnswers = [];
+                    nextBtn.style.display = "block";
+                    showQuestion(current);
+                };
+            }
+        };
+
+        // Initial load
+        showQuestion(current);
+    </script>
+</body>
+</html>
